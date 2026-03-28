@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Контакты | ШиноПрофи — Профессиональный шиномонтаж</title>
+    <!-- Google Fonts + Font Awesome -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #0a0c10;
+            color: #eef2ff;
+            scroll-behavior: smooth;
+        }
+
+        .container {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            background: rgba(1, 1, 1, 0.85);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            border-bottom: 1px solid rgba(255, 59, 48, 0.25);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.4);
+        }
+
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 16px 0;
+            flex-wrap: wrap;
+            gap: 20px;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .logo-icon {
+            background: linear-gradient(135deg, #ff3b30, #ff6b4a);
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 18px rgba(255,59,48,0.5);
+        }
+        .logo-icon i {
+            font-size: 24px;
+            color: white;
+        }
+        .logo-text {
+            font-size: 1.7rem;
+            font-weight: 800;
+            background: linear-gradient(142deg, #fff 0%, #ff3b30 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #eef2ff;
+            font-weight: 500;
+            transition: 0.2s;
+            font-size: 0.95rem;
+        }
+
+        .nav-links a:hover, .nav-links a.active {
+            color: #ff3b30;
+        }
+
+        .phone-header {
+            background: linear-gradient(135deg, #ff3b30 0%, #e62e24 100%);
+            padding: 8px 22px;
+            border-radius: 40px;
+            font-weight: 700;
+            color: white;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: 0.2s;
+            box-shadow: 0 4px 14px rgba(255,59,48,0.4);
+        }
+        .phone-header:hover {
+            transform: scale(1.02);
+            background: linear-gradient(135deg, #ff554a, #ff3b30);
+        }
+
+        /* Hero страницы контактов */
+        .contacts-hero {
+            position: relative;
+            min-height: 35vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(107deg, #0a0c10 25%, rgba(0,0,0,0.7)), url('https://images.unsplash.com/photo-1449965408869-eaa3f722e40d?ixlib=rb-4.0.3&auto=format&fit=crop&w=2070&q=80') center/cover no-repeat;
+            padding: 60px 0;
+            border-bottom: 1px solid rgba(255,59,48,0.2);
+        }
+        .contacts-hero-content {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .contacts-hero h1 {
+            font-size: 3rem;
+            font-weight: 800;
+            margin-bottom: 16px;
+        }
+        .gradient-orange {
+            background: linear-gradient(119.5deg, #ff3b30 0%, #ff8a5c 100%);
+            background-clip: text;
+            -webkit-background-clip: text;
+            color: transparent;
+        }
+        .contacts-hero p {
+            font-size: 1.1rem;
+            color: #b0b0c0;
+        }
+
+        /* Контактная информация */
+        .contacts-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 32px;
+            margin: 60px 0;
+        }
+        .contact-card {
+            background: rgba(18,20,28,0.6);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 32px;
+            padding: 32px 28px;
+            transition: 0.3s ease;
+            text-align: center;
+        }
+        .contact-card:hover {
+            transform: translateY(-6px);
+            border-color: rgba(255,59,48,0.4);
+            box-shadow: 0 20px 35px -12px rgba(0,0,0,0.4);
+        }
+        .contact-icon {
+            width: 70px;
+            height: 70px;
+            background: linear-gradient(135deg, rgba(255,59,48,0.2), rgba(255,59,48,0.05));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 24px;
+        }
+        .contact-icon i {
+            font-size: 2rem;
+            color: #ff3b30;
+        }
+        .contact-card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 16px;
+        }
+        .contact-card p {
+            color: #b9c3d4;
+            line-height: 1.5;
+            margin-bottom: 8px;
+        }
+        .contact-link {
+            color: #ff8a5c;
+            text-decoration: none;
+            font-weight: 500;
+            display: inline-block;
+            margin-top: 12px;
+            transition: 0.2s;
+        }
+        .contact-link:hover {
+            color: #ff3b30;
+        }
+
+        /* Карта и схема проезда */
+        .map-section {
+            background: rgba(18,20,28,0.4);
+            border-radius: 48px;
+            padding: 40px;
+            margin: 40px 0 60px;
+            border: 1px solid rgba(255,59,48,0.2);
+        }
+        .map-title {
+            font-size: 1.8rem;
+            text-align: center;
+            margin-bottom: 24px;
+        }
+        .map-container {
+            border-radius: 28px;
+            overflow: hidden;
+            margin-bottom: 32px;
+            box-shadow: 0 12px 28px rgba(0,0,0,0.4);
+        }
+        .map-container iframe {
+            width: 100%;
+            height: 450px;
+            border: none;
+            display: block;
+        }
+        .directions {
+            background: rgba(0,0,0,0.3);
+            border-radius: 24px;
+            padding: 24px;
+            margin-top: 24px;
+        }
+        .directions h4 {
+            font-size: 1.2rem;
+            margin-bottom: 16px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .directions ul {
+            list-style: none;
+            padding-left: 28px;
+        }
+        .directions li {
+            margin-bottom: 12px;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: #cbd5e6;
+        }
+        .directions li i {
+            color: #ff8a5c;
+            margin-top: 3px;
+        }
+
+        /* Форма обратной связи */
+        .feedback-form {
+            background: rgba(18,20,28,0.6);
+            backdrop-filter: blur(4px);
+            border-radius: 48px;
+            padding: 48px;
+            margin: 40px 0 60px;
+            border: 1px solid rgba(255,59,48,0.2);
+        }
+        .form-title {
+            text-align: center;
+            font-size: 1.8rem;
+            margin-bottom: 32px;
+        }
+        .form-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 24px;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        .form-group.full-width {
+            grid-column: span 2;
+        }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%;
+            background: rgba(0,0,0,0.5);
+            border: 1px solid rgba(255,255,255,0.1);
+            border-radius: 60px;
+            padding: 14px 24px;
+            color: white;
+            font-size: 1rem;
+            transition: 0.2s;
+            font-family: inherit;
+        }
+        .form-group textarea {
+            border-radius: 28px;
+            resize: vertical;
+            min-height: 100px;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none;
+            border-color: #ff3b30;
+        }
+        .submit-btn {
+            background: linear-gradient(135deg, #ff3b30, #e62e24);
+            padding: 14px 36px;
+            border-radius: 60px;
+            font-weight: 700;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: 0.2s;
+            width: auto;
+            min-width: 200px;
+            margin-top: 16px;
+        }
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(255,59,48,0.4);
+        }
+        .form-note {
+            text-align: center;
+            margin-top: 24px;
+            font-size: 0.8rem;
+            color: #8a8a9a;
+        }
+
+        /* Режим работы подробно */
+        .work-schedule-full {
+            background: rgba(18,20,28,0.4);
+            border-radius: 48px;
+            padding: 40px;
+            margin: 40px 0;
+            text-align: center;
+        }
+        .schedule-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 24px;
+            margin-top: 32px;
+        }
+        .schedule-day {
+            background: rgba(0,0,0,0.3);
+            border-radius: 24px;
+            padding: 20px;
+        }
+        .schedule-day h4 {
+            font-size: 1.1rem;
+            margin-bottom: 12px;
+            color: #ff8a5c;
+        }
+        .schedule-time {
+            font-size: 1.2rem;
+            font-weight: 700;
+        }
+        .badge-24h {
+            background: #ff3b30;
+            color: white;
+            padding: 4px 12px;
+            border-radius: 30px;
+            font-size: 0.8rem;
+            font-weight: 600;
+            display: inline-block;
+            margin-top: 8px;
+        }
+
+        /* CTA */
+        .cta-section {
+            background: linear-gradient(135deg, #ff3b30 0%, #b91c1c 100%);
+            border-radius: 48px;
+            padding: 56px 32px;
+            text-align: center;
+            margin: 40px 0 80px;
+        }
+
+        footer {
+            background: #010101;
+            padding: 48px 0 32px;
+            text-align: center;
+            border-top: 1px solid rgba(255,59,48,0.2);
+            color: #7a7a8a;
+        }
+
+        @media (max-width: 768px) {
+            .navbar { flex-direction: column; }
+            .contacts-hero h1 { font-size: 2rem; }
+            .form-grid { grid-template-columns: 1fr; }
+            .form-group.full-width { grid-column: span 1; }
+            .feedback-form { padding: 28px; }
+            .map-section { padding: 24px; }
+            .map-container iframe { height: 300px; }
+            .schedule-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="container">
+        <div class="navbar">
+            <div class="logo">
+                <div class="logo-icon"><i class="fas fa-car-tire"></i></div>
+                <span class="logo-text">ШиноПрофи</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#">Главная</a></li>
+                <li><a href="#">Услуги</a></li>
+                <li><a href="#">Фото</a></li>
+                <li><a href="#">Преимущества</a></li>
+                <li><a href="#" class="active">Контакты</a></li>
+            </ul>
+            <a href="tel:+79123456789" class="phone-header"><i class="fas fa-phone-alt"></i> +7 (912) 345-67-89</a>
+        </div>
+    </div>
+</header>
+
+<main>
+    <!-- Hero секция -->
+    <section class="contacts-hero">
+        <div class="container">
+            <div class="contacts-hero-content">
+                <h1>Наши <span class="gradient-orange">контакты</span></h1>
+                <p>Свяжитесь с нами любым удобным способом — мы всегда на связи и готовы помочь!</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Контактные карточки -->
+    <div class="container">
+        <div class="contacts-grid">
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                <h3>Адрес сервиса</h3>
+                <p>г. Красноярск, ул. Автомобильная, д. 15, стр. 2</p>
+                <p>Въезд со стороны ул. Транспортной, большая парковка</p>
+                <a href="https://yandex.ru/maps/?text=Красноярск,+ул.+Автомобильная+15" target="_blank" class="contact-link"><i class="fas fa-external-link-alt"></i> Открыть на карте</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-phone-alt"></i></div>
+                <h3>Телефоны</h3>
+                <p><strong>+7 (912) 345-67-89</strong> — круглосуточно</p>
+                <p><strong>+7 (925) 777-88-99</strong> — WhatsApp / Telegram</p>
+                <a href="tel:+79123456789" class="contact-link"><i class="fas fa-phone"></i> Позвонить сейчас</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                <h3>Электронная почта</h3>
+                <p><strong>info@shinoprofi.ru</strong></p>
+                <p>По вопросам сотрудничества: <strong>partner@shinoprofi.ru</strong></p>
+                <a href="mailto:info@shinoprofi.ru" class="contact-link"><i class="fas fa-paper-plane"></i> Написать письмо</a>
+            </div>
+            <div class="contact-card">
+                <div class="contact-icon"><i class="fab fa-vk"></i></div>
+                <h3>Социальные сети</h3>
+                <p>Следите за новостями и акциями</p>
+                <p>VK: <strong>@shinoprofi_kras</strong></p>
+                <p>Telegram: <strong>t.me/shinoprofi</strong></p>
+                <a href="#" class="contact-link"><i class="fab fa-vk"></i> Подписаться</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Режим работы подробно -->
+    <div class="container">
+        <div class="work-schedule-full">
+            <h2 class="map-title">Режим <span class="gradient-orange">работы</span></h2>
+            <div class="schedule-grid">
+                <div class="schedule-day">
+                    <h4>Понедельник - Пятница</h4>
+                    <div class="schedule-time">08:00 – 22:00</div>
+                </div>
+                <div class="schedule-day">
+                    <h4>Суббота</h4>
+                    <div class="schedule-time">09:00 – 21:00</div>
+                </div>
+                <div class="schedule-day">
+                    <h4>Воскресенье</h4>
+                    <div class="schedule-time">10:00 – 20:00</div>
+                </div>
+                <div class="schedule-day">
+                    <h4>Выездной шиномонтаж</h4>
+                    <div class="schedule-time">Круглосуточно</div>
+                    <span class="badge-24h">24/7</span>
+                </div>
+            </div>
+            <p style="margin-top: 28px; color: #9a9aac;"><i class="fas fa-info-circle"></i> В праздничные дни возможны изменения — уточняйте по телефону</p>
+        </div>
+    </div>
+
+    <!-- Карта и схема проезда -->
+    <div class="container">
+        <div class="map-section">
+            <h2 class="map-title">Как <span class="gradient-orange">нас найти</span></h2>
+            <div class="map-container">
+                <!-- Яндекс.Карта с меткой -->
+                <iframe src="https://yandex.ru/map-widget/v1/?ll=92.8526%2C56.0106&z=15&pt=92.8526,56.0106,pm2rdm&l=map" 
+                        allowfullscreen="true" loading="lazy"></iframe>
+            </div>
+            <div class="directions">
+                <h4><i class="fas fa-directions"></i> Схема проезда</h4>
+                <ul>
+                    <li><i class="fas fa-car"></i> <strong>На автомобиле:</strong> С федеральной трассы М-53 (Сибирский тракт) поверните на ул. Автомобильную, через 300 метров — сервис справа. Большая парковка перед въездом.</li>
+                    <li><i class="fas fa-bus"></i> <strong>Общественным транспортом:</strong> Остановка "Автомобильная" (автобусы № 12, 34, 56, маршрутки № 23, 45). Пешком 3 минуты.</li>
+                    <li><i class="fas fa-subway"></i> <strong>Метро:</strong> Станция "Вокзальная" (15 минут пешком или одна остановка на такси).</li>
+                </ul>
+                <div style="margin-top: 20px; padding: 12px; background: rgba(255,59,48,0.1); border-radius: 20px;">
+                    <i class="fas fa-parking"></i> <strong>Парковка:</strong> Бесплатная охраняемая парковка на 15 машиномест. Въезд с ул. Автомобильной.
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Форма обратной связи -->
+    <div class="container">
+        <div class="feedback-form">
+            <h2 class="form-title">Напишите <span class="gradient-orange">нам</span></h2>
+            <form id="feedbackForm">
+                <div class="form-grid">
+                    <div class="form-group">
+                        <input type="text" id="name" placeholder="Ваше имя *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="tel" id="phone" placeholder="Номер телефона *" required>
+                    </div>
+                    <div class="form-group">
+                        <input type="email" id="email" placeholder="Email (необязательно)">
+                    </div>
+                    <div class="form-group">
+                        <select id="subject">
+                            <option value="Запись на шиномонтаж">Запись на шиномонтаж</option>
+                            <option value="Вопрос по услугам">Вопрос по услугам</option>
+                            <option value="Сотрудничество">Сотрудничество</option>
+                            <option value="Другое">Другое</option>
+                        </select>
+                    </div>
+                    <div class="form-group full-width">
+                        <textarea id="message" placeholder="Ваше сообщение..." rows="4" required></textarea>
+                    </div>
+                </div>
+                <div style="text-align: center;">
+                    <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Отправить сообщение</button>
+                </div>
+                <div class="form-note">
+                    <i class="fas fa-lock"></i> Ваши данные в безопасности. Нажимая кнопку, вы соглашаетесь с политикой конфиденциальности.
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- CTA блок с быстрой записью -->
+    <div class="container">
+        <div class="cta-section">
+            <h2 style="font-size: 2rem; font-weight:800; color:white;">Нужна срочная помощь на дороге?</h2>
+            <p style="margin-top: 16px; opacity:0.95;">Выездной шиномонтаж 24/7 — приедем в течение 30 минут</p>
+            <a href="tel:+79123456789" class="btn-primary" style="background:white; color:#ff3b30; margin-top:28px; display:inline-flex; padding: 14px 36px; border-radius: 40px; font-weight: 700; text-decoration: none; gap: 10px;"><i class="fas fa-truck"></i> Вызвать мастера</a>
+        </div>
+    </div>
+</main>
+
+<footer>
+    <div class="container">
+        <p><i class="fas fa-copyright"></i> 2026 ШиноПрофи — Профессиональный шиномонтаж в Красноярске. Все права защищены.</p>
+        <p style="margin-top: 12px; font-size: 0.8rem;">*Принимаем наличные, банковские карты, безналичный расчёт для юрлиц.</p>
+    </div>
+</footer>
+
+<script>
+    // Плавный скролл для якорей
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+        anchor.addEventListener('click', function(e) {
+            const href = this.getAttribute('href');
+            if (href === "#" || href === "") return;
+            const target = document.querySelector(href);
+            if (target) {
+                e.preventDefault();
+                target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    });
+
+    // Обработка формы обратной связи
+    const feedbackForm = document.getElementById('feedbackForm');
+    if (feedbackForm) {
+        feedbackForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            const name = document.getElementById('name')?.value.trim();
+            const phone = document.getElementById('phone')?.value.trim();
+            const message = document.getElementById('message')?.value.trim();
+            const subject = document.getElementById('subject')?.value;
+            
+            if (!name || !phone || !message) {
+                alert('Пожалуйста, заполните все обязательные поля (имя, телефон, сообщение)');
+                return;
+            }
+            
+            // Имитация отправки
+            alert(`Спасибо, ${name}! Ваше сообщение по теме "${subject}" отправлено. Мы свяжемся с вами в ближайшее время по номеру ${phone}.`);
+            feedbackForm.reset();
+        });
+    }
+
+    // Кнопки вызова
+    document.querySelectorAll('.btn-primary, .contact-link').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+            if (btn.getAttribute('href') === '#') {
+                e.preventDefault();
+                alert('Свяжитесь с нами по телефону +7 (912) 345-67-89 или напишите в WhatsApp');
+            }
+        });
+    });
+
+    // Анимация появления карточек
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.style.opacity = '1';
+                entry.target.style.transform = 'translateY(0px)';
+            }
+        });
+    }, { threshold: 0.1 });
+    
+    document.querySelectorAll('.contact-card, .schedule-day, .directions').forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(20px)';
+        el.style.transition = 'opacity 0.5s ease, transform 0.5s ease';
+        observer.observe(el);
+    });
+    
+    window.addEventListener('load', () => {
+        document.querySelectorAll('.contact-card, .schedule-day, .directions').forEach(el => {
+            const rect = el.getBoundingClientRect();
+            if (rect.top < window.innerHeight - 100) {
+                el.style.opacity = '1';
+                el.style.transform = 'translateY(0px)';
+            }
+        });
+    });
+</script>
+</body>
+</html>
